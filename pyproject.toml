@@ -1,0 +1,31 @@
+[project]
+name = "diabetes-prediction"
+version = "0.1.0"
+description = "Diabetes prediction: training, MLflow tracking, FastAPI and Docker"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.168.1",
+    "mlflow>=3.18.1",
+    "pandas>=3.1.2",
+    "pydantic>=2.14.4",
+    "scikit-learn>=1.9.1,<1.10",
+    "structlog>=26.1.0",
+]
+
+[project.scripts]
+train = "diabetes_prediction.train:main"
+register = "diabetes_prediction.register:main"
+export = "diabetes_prediction.export:main"
+predict = "diabetes_prediction.predict:main"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+notebook = [
+    "jupyter>=1.1.1",
+    "matplotlib>=3.11.2",
+    "seaborn>=0.13.2",
+]
